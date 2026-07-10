@@ -1,0 +1,296 @@
+<!doctype html>
+<html lang="es">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>RM Solutions · Mockup Job Board / Marketplace</title>
+  <meta name="description" content="Mockup navegable de Job Board / Marketplace básico con roles de empresa, candidato y admin. Diseñado y desarrollado por Rolando Medrano para RM Solutions." />
+  <link rel="icon" href="assets/rm-icon.png" />
+  <style>
+    :root{
+      --bg:#120a2a;--panel:#1a0f3d;--panel2:#241551;--card:#ffffff;--text:#fbfbff;--text2:#e8ddff;--muted:#cdbef6;
+      --ink:#151126;--ink2:#4c4568;--line:#463176;--line-light:#eee9ff;--cyan:#00e5ff;--violet:#a855f7;--pink:#ff4d8d;--amber:#f59e0b;--green:#22c55e;--red:#ef4444;
+      --shadow:0 24px 70px rgba(13,8,35,.28);--radius:26px;--gradient:linear-gradient(135deg,var(--cyan),var(--violet) 52%,var(--pink));
+      --soft-gradient:linear-gradient(135deg,rgba(0,229,255,.14),rgba(168,85,247,.13),rgba(255,77,141,.14));
+      font-family:Inter,ui-sans-serif,system-ui,-apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif;
+    }
+    *{box-sizing:border-box}
+    html{scroll-behavior:smooth}
+    body{margin:0;background:radial-gradient(circle at 12% 8%,rgba(0,229,255,.16),transparent 28%),radial-gradient(circle at 88% 10%,rgba(255,77,141,.18),transparent 25%),linear-gradient(180deg,#120a2a 0%,#1a0f3d 52%,#0d071f 100%);color:var(--text);min-height:100vh;overflow-x:hidden}
+    body::before{content:"";position:fixed;inset:0;background-image:linear-gradient(rgba(255,255,255,.035) 1px,transparent 1px),linear-gradient(90deg,rgba(255,255,255,.035) 1px,transparent 1px);background-size:56px 56px;mask-image:radial-gradient(circle at 50% 10%,#000 0,transparent 62%);pointer-events:none;z-index:-1}
+    a{color:inherit;text-decoration:none} button,input,select{font:inherit}
+    .app{display:grid;grid-template-columns:318px minmax(0,1fr);min-height:100vh}
+    .sidebar{position:sticky;top:0;height:100vh;padding:22px 18px;border-right:1px solid rgba(255,255,255,.10);background:rgba(13,7,31,.82);backdrop-filter:blur(22px);display:flex;flex-direction:column;gap:20px;z-index:30}
+    .brand{display:flex;flex-direction:column;align-items:flex-start;gap:10px;padding:14px;border:1px solid rgba(255,255,255,.12);border-radius:22px;background:rgba(255,255,255,.055);box-shadow:var(--shadow)}
+    .brand-logo{width:100%;max-width:235px;height:auto;display:block;object-fit:contain;filter:drop-shadow(0 14px 30px rgba(0,0,0,.38))}
+    .brand-caption{display:block;color:var(--muted);font-size:.72rem;letter-spacing:.16em;text-transform:uppercase;line-height:1.35}
+    .nav{display:grid;gap:8px}.nav button{width:100%;border:1px solid transparent;background:transparent;color:var(--muted);padding:13px 14px;border-radius:16px;text-align:left;cursor:pointer;display:flex;align-items:center;gap:10px;transition:.2s ease}.nav button:hover,.nav button.active{color:#fff;background:rgba(168,85,247,.13);border-color:rgba(255,77,141,.28)}.nav svg{width:18px;height:18px;stroke:currentColor}
+    .sidebar-card{padding:16px;border:1px solid rgba(255,255,255,.12);border-radius:20px;background:var(--soft-gradient)}.sidebar-card small{color:var(--muted)}.sidebar-card strong{display:block;margin:8px 0;color:#fff;font-size:.98rem}.sidebar-card p{margin:0;color:var(--text2);font-size:.86rem;line-height:1.5}
+    .credit{display:grid;grid-template-columns:60px minmax(0,1fr);gap:14px;align-items:center;padding:14px;border:1px solid rgba(255,255,255,.12);border-radius:20px;background:rgba(255,255,255,.055);margin-top:auto}.credit img{width:60px;height:60px;border-radius:18px;display:block;object-fit:cover;box-shadow:0 8px 24px rgba(168,85,247,.22)}.credit strong{display:block}.credit span{display:block;color:var(--muted);font-size:.84rem;margin-top:2px}.credit .role{font-size:.74rem;color:#8af7ff;text-transform:uppercase;letter-spacing:.12em;margin-top:5px}
+    .main{min-width:0}.topbar{position:sticky;top:0;z-index:25;display:flex;justify-content:space-between;align-items:center;padding:18px 28px;border-bottom:1px solid rgba(255,255,255,.10);background:rgba(18,10,42,.72);backdrop-filter:blur(22px)}.topbar-left{display:flex;align-items:center;gap:12px}.mobile-toggle{display:none;border:1px solid rgba(255,255,255,.14);background:rgba(255,255,255,.055);color:#fff;border-radius:14px;padding:10px;cursor:pointer}
+    .search{position:relative;min-width:min(460px,42vw)}.search input{width:100%;border:1px solid rgba(255,255,255,.12);background:rgba(255,255,255,.075);color:#fff;border-radius:999px;padding:13px 18px 13px 43px;outline:none}.search input::placeholder{color:#b8a7e6}.search svg{position:absolute;left:15px;top:50%;transform:translateY(-50%);width:18px;height:18px;color:#b8a7e6}
+    .actions{display:flex;align-items:center;gap:10px;flex-wrap:wrap}.pill-btn{border:1px solid rgba(255,255,255,.14);background:rgba(255,255,255,.055);color:#fff;padding:11px 14px;border-radius:999px;cursor:pointer;display:flex;align-items:center;gap:9px}.primary{border:none;background:var(--gradient);color:#fff;box-shadow:0 12px 35px rgba(255,77,141,.20);font-weight:850}.author-pill{display:flex;align-items:center;gap:8px;padding:10px 14px;border-radius:999px;border:1px solid rgba(255,255,255,.14);background:rgba(255,255,255,.055);color:#f4efff;font-size:.88rem}.author-pill strong{color:#8af7ff}
+    .content{padding:26px;max-width:1520px;margin:0 auto}.view{display:none;animation:fade .32s ease}.view.active{display:block}@keyframes fade{from{opacity:0;transform:translateY(8px)}to{opacity:1;transform:none}}
+    .hero{display:grid;grid-template-columns:minmax(0,1fr) 430px;gap:22px;align-items:stretch}.hero-card{position:relative;overflow:hidden;border:1px solid rgba(255,255,255,.12);border-radius:30px;background:linear-gradient(135deg,rgba(36,21,81,.96),rgba(20,10,49,.88));box-shadow:var(--shadow);padding:34px}.hero-card::after{content:"";position:absolute;inset:auto -20% -50% -5%;height:250px;background:radial-gradient(circle,rgba(0,229,255,.16),transparent 58%);pointer-events:none}.logo-strip{width:min(370px,100%);height:auto;display:block;margin-bottom:24px;filter:drop-shadow(0 14px 32px rgba(0,0,0,.42))}
+    .eyebrow{display:inline-flex;align-items:center;gap:8px;border:1px solid rgba(0,229,255,.34);background:rgba(0,229,255,.08);color:#8af7ff;border-radius:999px;padding:8px 12px;font-size:.78rem;letter-spacing:.06em;text-transform:uppercase;font-weight:800}.hero h1{font-size:clamp(2.15rem,4.6vw,4.85rem);line-height:.96;margin:22px 0 16px;letter-spacing:-.055em}.grad{background:var(--gradient);-webkit-background-clip:text;background-clip:text;color:transparent}.hero p{max-width:730px;color:var(--text2);font-size:1.02rem;line-height:1.72}.hero-actions{display:flex;gap:12px;flex-wrap:wrap;margin:26px 0 22px}.hero-actions button{padding:13px 18px;border-radius:14px;border:1px solid rgba(255,255,255,.14);color:#fff;background:rgba(255,255,255,.055);cursor:pointer}.tech-row{display:flex;flex-wrap:wrap;gap:12px;margin-top:16px}.tech{color:#f5ecff;background:rgba(255,255,255,.055);border:1px solid rgba(255,255,255,.10);padding:10px 12px;border-radius:999px;font-size:.86rem}
+    .hero-visual{border:1px solid rgba(255,255,255,.12);border-radius:30px;background:#120a2a;box-shadow:var(--shadow);padding:18px;display:grid;place-items:center;overflow:hidden}.hero-visual img{width:100%;height:auto;border-radius:22px;display:block}
+    .kpis{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:14px;margin-top:22px}.kpi{border:1px solid rgba(255,255,255,.12);border-radius:20px;background:rgba(36,21,81,.82);padding:17px;min-height:124px}.kpi .label{color:var(--muted);font-size:.82rem}.kpi strong{display:block;font-size:1.85rem;margin:9px 0 5px;letter-spacing:-.03em}.trend{font-size:.82rem;color:#8af7ff}.trend.warn{color:#fbbf24}.trend.bad{color:#ff9dbb}.mini-bars{display:flex;gap:5px;align-items:end;height:34px;margin-top:13px}.mini-bars i{flex:1;border-radius:999px;background:var(--gradient);opacity:.86}
+    .section-head{display:flex;justify-content:space-between;gap:18px;align-items:end;margin:34px 0 16px}.section-head h2{font-size:clamp(1.45rem,2.6vw,2.35rem);margin:0;letter-spacing:-.035em}.section-head p{margin:8px 0 0;color:var(--muted);max-width:780px}.filters{display:flex;gap:10px;flex-wrap:wrap}.chip{border:1px solid rgba(255,255,255,.14);background:rgba(255,255,255,.055);color:var(--muted);border-radius:999px;padding:10px 13px;cursor:pointer}.chip.active,.chip:hover{color:#fff;border-color:rgba(255,77,141,.35);background:rgba(255,77,141,.12)}
+    .two-col{display:grid;grid-template-columns:minmax(0,1fr) 420px;gap:18px}.three-col{display:grid;grid-template-columns:1.1fr .9fr .9fr;gap:16px}.panel{border:1px solid rgba(255,255,255,.12);background:rgba(36,21,81,.82);border-radius:26px;box-shadow:var(--shadow);padding:20px}.panel h2,.panel h3{margin-top:0}
+    .market{display:grid;grid-template-columns:1fr 360px;gap:18px}.job-list{display:grid;gap:14px}.job-card{border:1px solid rgba(255,255,255,.12);border-radius:24px;background:#fff;color:var(--ink);padding:18px;box-shadow:0 18px 45px rgba(10,6,24,.16)}.job-top{display:grid;grid-template-columns:58px minmax(0,1fr) auto;gap:14px;align-items:center}.job-top img{width:58px;height:58px;border-radius:16px;object-fit:cover}.job-card h3{margin:0}.job-card small{display:block;color:var(--ink2);margin-top:3px}.salary{font-weight:900}.job-meta{display:flex;gap:10px;flex-wrap:wrap;margin-top:14px}.tag{border:1px solid var(--line-light);border-radius:999px;padding:7px 10px;color:var(--ink2);background:#fbfaff;font-size:.8rem}.job-actions{display:flex;gap:10px;flex-wrap:wrap;margin-top:16px}.job-actions button{border:1px solid var(--line-light);border-radius:13px;background:#fff;color:var(--ink);padding:10px 12px;cursor:pointer}.job-actions .apply{border:none;background:var(--gradient);color:#fff;font-weight:850}
+    .role-tabs{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;margin-bottom:16px}.role-tabs button{border:1px solid rgba(255,255,255,.14);border-radius:16px;background:rgba(255,255,255,.06);color:var(--muted);padding:13px;cursor:pointer}.role-tabs button.active{background:var(--gradient);color:#fff;border-color:transparent;font-weight:850}
+    .role-panel{display:none}.role-panel.active{display:block}.role-panel .box{padding:16px;border:1px solid rgba(255,255,255,.12);border-radius:20px;background:rgba(255,255,255,.055);margin-bottom:12px}.role-panel .box strong{display:block}.role-panel .box p{margin:6px 0 0;color:var(--text2);line-height:1.5}
+    .pipeline{display:grid;grid-template-columns:repeat(5,minmax(220px,1fr));gap:14px;overflow-x:auto;padding-bottom:4px}.stage{border:1px solid rgba(255,255,255,.12);border-radius:24px;background:rgba(36,21,81,.82);padding:14px;min-height:390px}.stage-head{display:flex;justify-content:space-between;gap:12px;align-items:center;margin-bottom:12px}.stage-head strong{display:block}.stage-head span{color:var(--muted);font-size:.82rem}.candidate{border:1px solid rgba(255,255,255,.10);border-radius:18px;background:rgba(255,255,255,.055);padding:14px;margin-bottom:10px}.candidate-top{display:flex;gap:10px;align-items:center}.candidate img{width:42px;height:42px;border-radius:12px;object-fit:cover}.candidate strong{display:block}.candidate small{display:block;color:var(--muted);margin-top:2px}.candidate-actions{display:flex;gap:8px;margin-top:12px}.candidate-actions button{border:1px solid rgba(255,255,255,.12);background:rgba(255,255,255,.055);border-radius:12px;padding:8px 10px;cursor:pointer;color:#fff}
+    .table-wrap{overflow:auto}.table{width:100%;border-collapse:collapse}.table th,.table td{padding:13px 12px;border-bottom:1px solid rgba(255,255,255,.07);text-align:left;font-size:.92rem}.table th{color:var(--muted);font-weight:650}.status{display:inline-flex;align-items:center;gap:8px;border-radius:999px;padding:6px 10px;font-size:.78rem;font-weight:850}.status.ok{background:rgba(34,197,94,.14);color:#bbf7d0}.status.warn{background:rgba(245,158,11,.14);color:#fde68a}.status.bad{background:rgba(255,77,141,.14);color:#ffc1d6}.status.info{background:rgba(0,229,255,.14);color:#a5f3fc}.status.purple{background:rgba(168,85,247,.18);color:#e9d5ff}
+    .list{display:grid;gap:12px}.list-item{display:grid;grid-template-columns:56px minmax(0,1fr) auto;gap:12px;align-items:center;padding:14px;border:1px solid rgba(255,255,255,.12);border-radius:18px;background:rgba(255,255,255,.055)}.list-item img{width:56px;height:56px;border-radius:16px;object-fit:cover}.list-item strong{display:block}.list-item span{display:block;color:var(--muted);font-size:.84rem}.amount{font-weight:900}
+    .chart{display:grid;grid-template-columns:repeat(7,minmax(0,1fr));align-items:end;height:230px;gap:12px;padding-top:20px}.bar{border-radius:18px 18px 10px 10px;background:var(--gradient);position:relative;box-shadow:0 8px 25px rgba(168,85,247,.18)}.bar span{position:absolute;left:50%;transform:translateX(-50%);bottom:-28px;color:var(--muted);font-size:.77rem}.bar::after{content:attr(data-val);position:absolute;top:-26px;left:50%;transform:translateX(-50%);color:#fff;font-size:.75rem}
+    .admin-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px}.admin-card{border:1px solid rgba(255,255,255,.12);border-radius:24px;background:rgba(255,255,255,.055);padding:18px}.admin-card strong{display:block;font-size:1.05rem}.admin-card p{color:var(--text2);line-height:1.55}
+    .form{display:grid;gap:14px}.field{display:grid;gap:8px}.field label{color:var(--muted);font-size:.86rem}.field input,.field select{width:100%;border:1px solid rgba(255,255,255,.14);background:#171038;color:#fff;border-radius:14px;padding:12px 14px;outline:none}.form-grid{display:grid;grid-template-columns:1fr 1fr;gap:14px}
+    .modal{position:fixed;inset:0;background:rgba(6,3,18,.76);display:none;align-items:center;justify-content:center;padding:20px;z-index:60}.modal.active{display:flex}.modal-card{width:min(720px,96vw);background:#1a0f3d;border:1px solid rgba(255,255,255,.14);border-radius:24px;box-shadow:var(--shadow);padding:22px}.modal-head{display:flex;justify-content:space-between;align-items:center;gap:14px;margin-bottom:16px}.close{background:rgba(255,255,255,.06);border:1px solid rgba(255,255,255,.14);color:#fff;border-radius:12px;padding:10px 12px;cursor:pointer}
+    .toast{position:fixed;right:20px;bottom:20px;display:grid;gap:10px;z-index:80}.toast-item{min-width:280px;max-width:360px;background:#1a0f3d;border:1px solid rgba(255,255,255,.14);color:#fff;border-radius:18px;padding:14px 16px;box-shadow:var(--shadow);display:flex;gap:12px;animation:slide .25s ease}.toast-icon{width:36px;height:36px;border-radius:12px;background:var(--gradient);display:grid;place-items:center;font-weight:900;color:#fff}@keyframes slide{from{opacity:0;transform:translateY(12px)}to{opacity:1;transform:none}}.toast-item strong{display:block;margin-bottom:2px}.toast-item p{margin:0;color:var(--text2);font-size:.88rem;line-height:1.45}
+    .footer-credit{margin-top:28px;padding:18px 20px;border:1px solid rgba(255,255,255,.12);border-radius:22px;background:rgba(36,21,81,.82);display:flex;align-items:center;justify-content:space-between;gap:18px;flex-wrap:wrap;box-shadow:var(--shadow)}.footer-credit .credit-copy{display:flex;align-items:center;gap:14px;min-width:min(100%,540px)}.footer-credit .credit-copy img{width:56px;height:56px;border-radius:16px;display:block;object-fit:cover;box-shadow:0 8px 24px rgba(168,85,247,.16)}.footer-credit strong{display:block;font-size:1rem}.footer-credit span,.footer-credit p{color:var(--muted);margin:4px 0 0}
+    @media(max-width:1240px){.hero,.market{grid-template-columns:1fr}.two-col,.three-col{grid-template-columns:1fr}.admin-grid{grid-template-columns:repeat(2,minmax(0,1fr))}.kpis{grid-template-columns:repeat(2,minmax(0,1fr))}}
+    @media(max-width:980px){.app{grid-template-columns:1fr}.sidebar{position:fixed;left:0;top:0;bottom:0;width:min(330px,88vw);transform:translateX(-105%);transition:.25s ease}.sidebar.open{transform:translateX(0)}.mobile-toggle{display:inline-flex}.search{min-width:0;width:min(430px,48vw)}.topbar{padding:16px 18px}.content{padding:18px}}
+    @media(max-width:720px){.kpis,.admin-grid{grid-template-columns:1fr}.hero-card{padding:23px}.topbar .actions .hide-sm{display:none}.section-head{display:block}.filters{margin-top:14px}.form-grid{grid-template-columns:1fr}.brand-logo{max-width:200px}.hero h1{font-size:2.45rem}.logo-strip{width:260px}.panel{padding:16px}.footer-credit{padding:16px}.footer-credit .credit-copy{align-items:flex-start}.search{display:none}.job-top{grid-template-columns:50px minmax(0,1fr)}.salary{grid-column:2/3}.role-tabs{grid-template-columns:1fr}.list-item{grid-template-columns:48px minmax(0,1fr)}.list-item .amount{grid-column:2/3}}
+  </style>
+</head>
+<body>
+  <div class="app">
+    <aside class="sidebar" id="sidebar">
+      <a class="brand" href="#" data-page-link="overview" aria-label="RM Solutions">
+        <img class="brand-logo" src="assets/rm-logo-horizontal.png" alt="Logo horizontal de RM Solutions" />
+        <span class="brand-caption">Mockup job board / marketplace · Roles múltiples</span>
+      </a>
+      <nav class="nav" aria-label="Navegación principal">
+        <button class="active" data-page="overview"><svg viewBox="0 0 24 24" fill="none" stroke-width="2"><path d="M4 13h7V4H4v9Zm9 7h7V4h-7v16ZM4 20h7v-5H4v5Z"/></svg>Resumen ejecutivo</button>
+        <button data-page="marketplace"><svg viewBox="0 0 24 24" fill="none" stroke-width="2"><path d="M6 2 3 6v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2V6l-3-4H6Z"/><path d="M3 6h18M16 10a4 4 0 0 1-8 0"/></svg>Marketplace</button>
+        <button data-page="roles"><svg viewBox="0 0 24 24" fill="none" stroke-width="2"><path d="M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M22 21v-2a4 4 0 0 0-3-3.87"/></svg>Roles</button>
+        <button data-page="pipeline"><svg viewBox="0 0 24 24" fill="none" stroke-width="2"><path d="M4 6h4v12H4zM10 6h4v12h-4zM16 6h4v12h-4z"/></svg>Postulaciones</button>
+        <button data-page="admin"><svg viewBox="0 0 24 24" fill="none" stroke-width="2"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10Z"/><path d="m9 12 2 2 4-4"/></svg>Admin</button>
+        <button data-page="reports"><svg viewBox="0 0 24 24" fill="none" stroke-width="2"><path d="M4 19V5M4 19h17M8 16V9M13 16V6M18 16v-4"/></svg>Reportes</button>
+      </nav>
+      <div class="sidebar-card">
+        <small>Propuesta vendible</small>
+        <strong>“Necesito conectar empresas con candidatos y controlar postulaciones.”</strong>
+        <p>Este mockup muestra marketplace, búsqueda, filtros, roles de empresa/candidato/admin y pipeline de contratación.</p>
+      </div>
+      <div class="credit">
+        <img src="assets/rm-icon.png" alt="Logo RM Solutions" />
+        <div><strong>Rolando Medrano</strong><span>Autor del mockup navegable</span><span class="role">Diseño UI · Prototipo HTML · RM Solutions</span></div>
+      </div>
+    </aside>
+
+    <main class="main">
+      <header class="topbar">
+        <div class="topbar-left">
+          <button class="mobile-toggle" id="menuBtn" aria-label="Abrir navegación"><svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="2"><path d="M4 7h16M4 12h16M4 17h16"/></svg></button>
+          <div class="search"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg><input id="globalSearch" type="search" placeholder="Buscar vacante, empresa, candidato o rol" /></div>
+        </div>
+        <div class="actions">
+          <div class="author-pill hide-sm">Diseñado por <strong>Rolando Medrano</strong></div>
+          <button class="pill-btn">Marketplace activo</button>
+          <button class="pill-btn hide-sm" data-page-direct="reports">Ver métricas</button>
+          <button class="pill-btn primary" id="newJobBtn">Publicar vacante</button>
+        </div>
+      </header>
+
+      <div class="content">
+        <section class="view active" id="overview">
+          <div class="hero">
+            <div class="hero-card">
+              <img class="logo-strip" src="assets/rm-logo-horizontal.png" alt="RM Solutions" />
+              <span class="eyebrow">Job board / marketplace básico</span>
+              <h1>Conecta empresas, candidatos y admins en un solo <span class="grad">marketplace</span>.</h1>
+              <p>Mockup navegable para demostrar búsqueda de vacantes, filtros, postulaciones, publicación de empleos, gestión de candidatos y moderación administrativa.</p>
+              <div class="hero-actions"><button class="primary" data-page-direct="marketplace">Explorar vacantes</button><button data-page-direct="roles">Ver roles múltiples</button></div>
+              <div class="tech-row"><span class="tech">Empresas</span><span class="tech">Candidatos</span><span class="tech">Admin</span><span class="tech">Filtros y búsqueda</span><span class="tech">Pipeline hiring</span></div>
+            </div>
+            <aside class="hero-visual"><img src="assets/hero-jobboard.svg" alt="Panel visual de job board marketplace" /></aside>
+          </div>
+
+          <div class="kpis">
+            <div class="kpi"><div class="label">Vacantes activas</div><strong>128</strong><div class="trend">▲ 24 nuevas esta semana</div><div class="mini-bars"><i style="height:28%"></i><i style="height:42%"></i><i style="height:56%"></i><i style="height:74%"></i><i style="height:88%"></i></div></div>
+            <div class="kpi"><div class="label">Candidatos registrados</div><strong>2,480</strong><div class="trend">▲ Comunidad creciendo</div><div class="mini-bars"><i style="height:35%"></i><i style="height:48%"></i><i style="height:61%"></i><i style="height:76%"></i><i style="height:92%"></i></div></div>
+            <div class="kpi"><div class="label">Empresas activas</div><strong>86</strong><div class="trend">Alta demanda B2B</div><div class="mini-bars"><i style="height:24%"></i><i style="height:38%"></i><i style="height:44%"></i><i style="height:63%"></i><i style="height:70%"></i></div></div>
+            <div class="kpi"><div class="label">Match promedio</div><strong>74%</strong><div class="trend.warn">Mejora con perfil completo</div><div class="mini-bars"><i style="height:44%"></i><i style="height:52%"></i><i style="height:66%"></i><i style="height:70%"></i><i style="height:74%"></i></div></div>
+          </div>
+
+          <div class="section-head"><div><span class="eyebrow">Ecosistema</span><h2>Una solución vendible para empleo, reclutamiento y comunidades profesionales</h2><p>Puede adaptarse como portal de empleos, marketplace laboral, bolsa de talento sectorial, plataforma universitaria o sistema interno de reclutamiento.</p></div></div>
+          <div class="three-col">
+            <div class="panel"><h2>Aplicaciones por semana</h2><div class="chart"><div class="bar" style="height:34%" data-val="80"><span>Lun</span></div><div class="bar" style="height:46%" data-val="120"><span>Mar</span></div><div class="bar" style="height:58%" data-val="160"><span>Mié</span></div><div class="bar" style="height:74%" data-val="220"><span>Jue</span></div><div class="bar" style="height:92%" data-val="310"><span>Vie</span></div><div class="bar" style="height:63%" data-val="180"><span>Sáb</span></div><div class="bar" style="height:40%" data-val="98"><span>Dom</span></div></div></div>
+            <div class="panel"><h2>Vacantes destacadas</h2><div class="list" id="featuredJobs"></div></div>
+            <aside class="panel"><h2>Roles cubiertos</h2><div class="role-panel active" style="display:block"><div class="box"><strong>Empresa</strong><p>Publica vacantes, revisa candidatos, avanza postulaciones y gestiona entrevistas.</p></div><div class="box"><strong>Candidato</strong><p>Busca empleos, filtra oportunidades, aplica y consulta su estado.</p></div><div class="box"><strong>Admin</strong><p>Modera empresas, vacantes, candidatos, categorías y reportes.</p></div></div></aside>
+          </div>
+        </section>
+
+        <section class="view" id="marketplace">
+          <div class="section-head"><div><span class="eyebrow">Marketplace</span><h2>Vacantes con búsqueda y filtros</h2><p>Permite mostrar disponibilidad laboral por categoría, modalidad, empresa, salario y estado.</p></div><div class="filters"><button class="chip active" id="allJobsBtn">Todas</button><button class="chip" id="remoteJobsBtn">Remotas</button><button class="chip" id="techJobsBtn">Tecnología</button><button class="chip" id="serviceJobsBtn">Servicios</button></div></div>
+          <div class="market">
+            <div class="job-list" id="jobList"></div>
+            <aside class="panel">
+              <h2>Filtros rápidos</h2>
+              <div class="form">
+                <div class="field"><label>Modalidad</label><select id="modeFilter"><option>Todas</option><option>Remoto</option><option>Híbrido</option><option>Presencial</option></select></div>
+                <div class="field"><label>Experiencia</label><select id="levelFilter"><option>Todas</option><option>Junior</option><option>Mid</option><option>Senior</option></select></div>
+                <div class="field"><label>Salario mínimo</label><input id="salaryFilter" type="number" value="0" /></div>
+                <button class="pill-btn primary" id="applyFiltersBtn" style="justify-content:center">Aplicar filtros</button>
+              </div>
+            </aside>
+          </div>
+        </section>
+
+        <section class="view" id="roles">
+          <div class="section-head"><div><span class="eyebrow">Roles múltiples</span><h2>Vista diferenciada por tipo de usuario</h2><p>Demuestra cómo el mismo sistema cambia según el perfil que ingresa: empresa, candidato o administrador.</p></div></div>
+          <div class="role-tabs"><button class="active" data-role="candidate">Candidato</button><button data-role="company">Empresa</button><button data-role="adminRole">Admin</button></div>
+          <div class="panel role-panel active" id="candidate">
+            <h2>Panel del candidato</h2>
+            <div class="two-col"><div class="list"><div class="list-item"><img src="assets/candidate-ana.svg" alt="Candidata"><div><strong>Ana Rodríguez</strong><span>Frontend Developer · 86% perfil completo</span></div><span class="status ok">Disponible</span></div><div class="list-item"><img src="assets/company-nova.svg" alt="Empresa"><div><strong>Aplicación activa</strong><span>Frontend Developer · NovaTech</span></div><span class="status info">En revisión</span></div><div class="list-item"><img src="assets/company-agro.svg" alt="Empresa"><div><strong>Oferta sugerida</strong><span>Analista BI · AgroLab</span></div><span class="status purple">Match 91%</span></div></div><aside class="insights"><div class="box"><strong>Acciones visibles</strong><p>Buscar empleos, aplicar, guardar vacantes, actualizar CV y revisar estado.</p></div></aside></div>
+          </div>
+          <div class="panel role-panel" id="company">
+            <h2>Panel de empresa</h2>
+            <div class="two-col"><div class="list"><div class="list-item"><img src="assets/company-nova.svg" alt="Empresa"><div><strong>NovaTech</strong><span>3 vacantes publicadas · 48 postulaciones</span></div><span class="status ok">Activa</span></div><div class="list-item"><img src="assets/candidate-carlos.svg" alt="Candidato"><div><strong>Carlos Méndez</strong><span>Backend Developer · Match 88%</span></div><span class="status info">Entrevista</span></div><div class="list-item"><img src="assets/candidate-lucia.svg" alt="Candidata"><div><strong>Lucía Salazar</strong><span>Project Manager · Match 79%</span></div><span class="status warn">Pendiente</span></div></div><aside class="insights"><div class="box"><strong>Acciones visibles</strong><p>Publicar vacantes, revisar candidatos, agendar entrevistas y cerrar contratación.</p></div></aside></div>
+          </div>
+          <div class="panel role-panel" id="adminRole">
+            <h2>Panel administrativo</h2>
+            <div class="two-col"><div class="list"><div class="list-item"><img src="assets/admin-shield.svg" alt="Admin"><div><strong>Moderación pendiente</strong><span>5 vacantes requieren revisión</span></div><span class="status.warn">Atención</span></div><div class="list-item"><img src="assets/company-clinic.svg" alt="Empresa"><div><strong>Clinix</strong><span>Empresa pendiente de aprobación</span></div><span class="status info">Validar</span></div><div class="list-item"><img src="assets/rm-icon.png" alt="RM"><div><strong>Crédito de autoría</strong><span>Mockup diseñado por Rolando Medrano</span></div><span class="status ok">Visible</span></div></div><aside class="insights"><div class="box"><strong>Acciones visibles</strong><p>Aprobar empresas, moderar vacantes, revisar reportes y administrar categorías.</p></div></aside></div>
+          </div>
+        </section>
+
+        <section class="view" id="pipeline">
+          <div class="section-head"><div><span class="eyebrow">Postulaciones</span><h2>Pipeline de contratación</h2><p>Permite a empresas y administradores ver en qué etapa está cada candidato.</p></div></div>
+          <div class="pipeline" id="pipelineBoard"></div>
+        </section>
+
+        <section class="view" id="admin">
+          <div class="section-head"><div><span class="eyebrow">Administración</span><h2>Control básico del marketplace</h2><p>Vista para moderar empresas, vacantes, usuarios, categorías y calidad del contenido.</p></div><button class="pill-btn primary" id="moderateBtn">Ejecutar moderación</button></div>
+          <div class="admin-grid">
+            <article class="admin-card"><strong>Empresas pendientes</strong><p>7 empresas nuevas esperan validación documental y aprobación de perfil.</p><span class="status warn">Revisión</span></article>
+            <article class="admin-card"><strong>Vacantes reportadas</strong><p>3 publicaciones fueron marcadas por datos incompletos o salarios inconsistentes.</p><span class="status bad">Crítico</span></article>
+            <article class="admin-card"><strong>Categorías activas</strong><p>24 categorías disponibles para clasificar vacantes y perfiles.</p><span class="status ok">Operativo</span></article>
+          </div>
+          <div class="panel" style="margin-top:18px">
+            <h2>Moderación reciente</h2>
+            <div class="table-wrap"><table class="table"><thead><tr><th>Elemento</th><th>Tipo</th><th>Estado</th><th>Acción</th></tr></thead><tbody id="adminTable"></tbody></table></div>
+          </div>
+        </section>
+
+        <section class="view" id="reports">
+          <div class="section-head"><div><span class="eyebrow">Reportes</span><h2>Métricas del marketplace</h2><p>Reportes para demostrar tracción, conversiones, demanda por categoría y salud operativa.</p></div><button class="pill-btn primary" id="exportBtn">Exportar reporte</button></div>
+          <div class="two-col">
+            <div class="panel"><h2>Top categorías por demanda</h2><div class="list" id="categoryList"></div></div>
+            <aside class="panel"><h2>Insights ejecutivos</h2><div class="insights"><div class="box"><strong>Demanda fuerte</strong><p>Tecnología y ventas concentran el 54% de las vacantes activas.</p></div><div class="box"><strong>Oportunidad comercial</strong><p>Empresas pymes necesitan paquetes de publicación y filtros premium.</p></div><div class="box"><strong>Crédito de autoría</strong><p>Mockup diseñado y desarrollado por Rolando Medrano para RM Solutions.</p></div></div></aside>
+          </div>
+        </section>
+
+        <section class="footer-credit" aria-label="Créditos del mockup">
+          <div class="credit-copy"><img src="assets/rm-icon.png" alt="Isotipo RM Solutions" /><div><strong>Mockup diseñado y desarrollado por Rolando Medrano</strong><span>Autor de la propuesta visual y técnica · RM Solutions</span><p>Prototipo comercial orientado a job boards, marketplaces laborales, bolsas de empleo y sistemas de reclutamiento con roles múltiples.</p></div></div>
+          <img class="brand-logo" src="assets/rm-logo-horizontal.png" alt="Logo de RM Solutions" style="max-width:280px" />
+        </section>
+      </div>
+    </main>
+  </div>
+
+  <div class="modal" id="jobModal" role="dialog" aria-modal="true" aria-label="Publicar vacante">
+    <div class="modal-card">
+      <div class="modal-head"><div><span class="eyebrow">Nueva vacante</span><h2>Publicar oferta laboral</h2></div><button class="close" data-close="jobModal">Cerrar</button></div>
+      <div class="form">
+        <div class="form-grid"><div class="field"><label>Título</label><input id="jobTitle" value="Analista de Datos" /></div><div class="field"><label>Empresa</label><input id="jobCompany" value="Empresa Nacional" /></div></div>
+        <div class="form-grid"><div class="field"><label>Modalidad</label><select id="jobMode"><option>Remoto</option><option>Híbrido</option><option>Presencial</option></select></div><div class="field"><label>Salario</label><input id="jobSalary" type="number" value="35000" /></div></div>
+        <button class="pill-btn primary" id="saveJobBtn" style="justify-content:center">Publicar vacante simulada</button>
+      </div>
+    </div>
+  </div>
+
+  <div class="toast" id="toast"></div>
+  <script>
+    const jobs=[
+      {id:1,title:'Frontend Developer',company:'NovaTech',category:'Tecnología',mode:'Remoto',level:'Mid',salary:42000,img:'assets/company-nova.svg',status:'Activa'},
+      {id:2,title:'Analista BI',company:'AgroLab',category:'Tecnología',mode:'Híbrido',level:'Senior',salary:52000,img:'assets/company-agro.svg',status:'Activa'},
+      {id:3,title:'Coordinador de Clínica',company:'Clinix',category:'Servicios',mode:'Presencial',level:'Mid',salary:33000,img:'assets/company-clinic.svg',status:'Activa'},
+      {id:4,title:'Asesor Comercial',company:'Retail Norte',category:'Ventas',mode:'Híbrido',level:'Junior',salary:28000,img:'assets/company-nova.svg',status:'Activa'},
+      {id:5,title:'Project Manager',company:'NovaTech',category:'Tecnología',mode:'Remoto',level:'Senior',salary:65000,img:'assets/company-nova.svg',status:'Destacada'}
+    ];
+    const candidates=[
+      {name:'Ana Rodríguez',role:'Frontend Developer',stage:'Aplicado',match:86,img:'assets/candidate-ana.svg'},
+      {name:'Carlos Méndez',role:'Backend Developer',stage:'Revisión',match:88,img:'assets/candidate-carlos.svg'},
+      {name:'Lucía Salazar',role:'Project Manager',stage:'Entrevista',match:79,img:'assets/candidate-lucia.svg'},
+      {name:'María López',role:'Analista BI',stage:'Oferta',match:91,img:'assets/candidate-ana.svg'},
+      {name:'Jorge Silva',role:'Asesor Comercial',stage:'Contratado',match:82,img:'assets/candidate-carlos.svg'}
+    ];
+    const stages=['Aplicado','Revisión','Entrevista','Oferta','Contratado'];
+    let jobFilter='Todas';
+    const qs=s=>document.querySelector(s), qsa=s=>document.querySelectorAll(s);
+    const fmt=n=>'C$ '+Number(n).toLocaleString('es-NI',{minimumFractionDigits:2,maximumFractionDigits:2});
+    function toast(title,msg){const el=document.createElement('div');el.className='toast-item';el.innerHTML=`<div class="toast-icon">✓</div><div><strong>${title}</strong><p>${msg}</p></div>`;qs('#toast').appendChild(el);setTimeout(()=>el.remove(),4200)}
+    function jobCard(j){return `<article class="job-card"><div class="job-top"><img src="${j.img}" alt="${j.company}"><div><h3>${j.title}</h3><small>${j.company} · ${j.category} · ${j.level}</small></div><div class="salary">${fmt(j.salary)}</div></div><div class="job-meta"><span class="tag">${j.mode}</span><span class="tag">${j.status}</span><span class="tag">${j.level}</span><span class="tag">Match sugerido</span></div><div class="job-actions"><button class="apply" onclick="applyJob('${j.title}')">Aplicar</button><button onclick="saveJob('${j.title}')">Guardar</button><button onclick="showPage('roles')">Ver roles</button></div></article>`}
+    function renderJobs(){
+      let list=jobs;
+      if(jobFilter==='Remotas') list=jobs.filter(j=>j.mode==='Remoto');
+      if(jobFilter==='Tecnología') list=jobs.filter(j=>j.category==='Tecnología');
+      if(jobFilter==='Servicios') list=jobs.filter(j=>j.category==='Servicios');
+      qs('#jobList').innerHTML=list.map(jobCard).join('');
+      qs('#featuredJobs').innerHTML=jobs.slice(0,4).map(j=>`<div class="list-item"><img src="${j.img}" alt="${j.company}"><div><strong>${j.title}</strong><span>${j.company} · ${j.mode}</span></div><div class="amount">${fmt(j.salary)}</div></div>`).join('');
+    }
+    function renderPipeline(){
+      qs('#pipelineBoard').innerHTML=stages.map(stage=>{
+        const items=candidates.filter(c=>c.stage===stage);
+        return `<section class="stage"><div class="stage-head"><div><strong>${stage}</strong><span>${items.length} candidatos</span></div><span class="status ${stage==='Contratado'?'ok':stage==='Oferta'?'warn':stage==='Entrevista'?'bad':'info'}">${stage}</span></div>${items.map(c=>`<article class="candidate"><div class="candidate-top"><img src="${c.img}" alt="${c.name}"><div><strong>${c.name}</strong><small>${c.role} · Match ${c.match}%</small></div></div><div class="candidate-actions"><button onclick="advanceCandidate('${c.name}')">Avanzar</button><button onclick="hireCandidate('${c.name}')">Contratar</button></div></article>`).join('')||'<div class="candidate"><strong>Sin candidatos</strong><small>No hay postulaciones en esta etapa.</small></div>'}</section>`;
+      }).join('');
+    }
+    function renderAdmin(){
+      qs('#adminTable').innerHTML=[
+        ['Vacante sin rango salarial','Vacante','Pendiente','Completar'],
+        ['Clinix','Empresa','Validación','Aprobar'],
+        ['Perfil duplicado','Candidato','Revisión','Fusionar'],
+        ['Categoría Tecnología','Taxonomía','Activa','Editar']
+      ].map(r=>`<tr><td><strong>${r[0]}</strong></td><td>${r[1]}</td><td><span class="status ${r[2]==='Activa'?'ok':r[2]==='Pendiente'?'warn':'info'}">${r[2]}</span></td><td><button class="pill-btn" onclick="toast('Acción simulada','${r[3]} ejecutado en modo demo.')">${r[3]}</button></td></tr>`).join('');
+    }
+    function renderCategories(){
+      qs('#categoryList').innerHTML=[
+        ['Tecnología','52 vacantes','assets/company-nova.svg','54% crecimiento'],
+        ['Ventas','31 vacantes','assets/company-agro.svg','Alta rotación'],
+        ['Servicios','27 vacantes','assets/company-clinic.svg','Demanda estable'],
+        ['Administración','18 vacantes','assets/admin-shield.svg','Perfil operativo']
+      ].map(x=>`<div class="list-item"><img src="${x[2]}" alt="${x[0]}"><div><strong>${x[0]}</strong><span>${x[1]} · ${x[3]}</span></div><span class="status info">Activo</span></div>`).join('');
+    }
+    function applyJob(title){toast('Postulación enviada',`Aplicación simulada para ${title}.`)}
+    function saveJob(title){toast('Vacante guardada',`${title} fue agregada a favoritos.`)}
+    function advanceCandidate(name){const c=candidates.find(x=>x.name===name); if(!c)return; const i=stages.indexOf(c.stage); if(i<stages.length-1)c.stage=stages[i+1]; toast('Candidato avanzado',`${name} pasó a ${c.stage}.`); renderPipeline();}
+    function hireCandidate(name){const c=candidates.find(x=>x.name===name); if(!c)return; c.stage='Contratado'; toast('Contratación simulada',`${name} fue marcado como contratado.`); renderPipeline();}
+    function showPage(id){qsa('.view').forEach(v=>v.classList.toggle('active',v.id===id));qsa('.nav button').forEach(b=>b.classList.toggle('active',b.dataset.page===id));qs('#sidebar').classList.remove('open');window.scrollTo({top:0,behavior:'smooth'})}
+    qsa('[data-page]').forEach(b=>b.addEventListener('click',()=>showPage(b.dataset.page)));
+    qsa('[data-page-direct]').forEach(b=>b.addEventListener('click',()=>showPage(b.dataset.pageDirect)));
+    qsa('[data-page-link]').forEach(a=>a.addEventListener('click',e=>{e.preventDefault();showPage(a.dataset.pageLink)}));
+    qs('#menuBtn').addEventListener('click',()=>qs('#sidebar').classList.toggle('open'));
+    qs('#newJobBtn').addEventListener('click',()=>qs('#jobModal').classList.add('active'));
+    qsa('[data-close]').forEach(b=>b.addEventListener('click',()=>qs('#'+b.dataset.close).classList.remove('active')));
+    qs('#saveJobBtn').addEventListener('click',()=>{
+      const title=qs('#jobTitle').value.trim(), company=qs('#jobCompany').value.trim(), mode=qs('#jobMode').value, salary=Number(qs('#jobSalary').value||0);
+      if(!title||!company||salary<=0)return toast('Datos incompletos','Completa título, empresa y salario.');
+      jobs.unshift({id:Date.now(),title,company,category:'Servicios',mode,level:'Mid',salary,img:'assets/company-nova.svg',status:'Activa'});
+      qs('#jobModal').classList.remove('active'); renderJobs(); toast('Vacante publicada',`${title} fue agregada al marketplace.`); showPage('marketplace');
+    });
+    qsa('[data-role]').forEach(btn=>btn.addEventListener('click',()=>{qsa('[data-role]').forEach(b=>b.classList.remove('active'));btn.classList.add('active');qsa('#roles .role-panel').forEach(p=>p.classList.remove('active'));qs('#'+btn.dataset.role).classList.add('active')}));
+    qs('#allJobsBtn').addEventListener('click',()=>{jobFilter='Todas';qsa('#marketplace .chip').forEach(c=>c.classList.remove('active'));qs('#allJobsBtn').classList.add('active');renderJobs()});
+    qs('#remoteJobsBtn').addEventListener('click',()=>{jobFilter='Remotas';qsa('#marketplace .chip').forEach(c=>c.classList.remove('active'));qs('#remoteJobsBtn').classList.add('active');renderJobs()});
+    qs('#techJobsBtn').addEventListener('click',()=>{jobFilter='Tecnología';qsa('#marketplace .chip').forEach(c=>c.classList.remove('active'));qs('#techJobsBtn').classList.add('active');renderJobs()});
+    qs('#serviceJobsBtn').addEventListener('click',()=>{jobFilter='Servicios';qsa('#marketplace .chip').forEach(c=>c.classList.remove('active'));qs('#serviceJobsBtn').classList.add('active');renderJobs()});
+    qs('#applyFiltersBtn').addEventListener('click',()=>{
+      const mode=qs('#modeFilter').value, level=qs('#levelFilter').value, salary=Number(qs('#salaryFilter').value||0);
+      const filtered=jobs.filter(j=>(mode==='Todas'||j.mode===mode)&&(level==='Todas'||j.level===level)&&j.salary>=salary);
+      qs('#jobList').innerHTML=filtered.map(jobCard).join('')||'<div class="panel"><strong>Sin resultados</strong><p>Ajusta los filtros para encontrar más vacantes.</p></div>';
+      toast('Filtros aplicados',`${filtered.length} vacantes encontradas.`);
+    });
+    qs('#moderateBtn').addEventListener('click',()=>toast('Moderación ejecutada','Se revisaron empresas, vacantes y perfiles en modo demo.'));
+    qs('#exportBtn').addEventListener('click',()=>toast('Reporte exportado','Se generó un reporte simulado del marketplace.'));
+    qs('#globalSearch').addEventListener('input',e=>{
+      const term=e.target.value.trim().toLowerCase();
+      if(!term){renderJobs(); return;}
+      showPage('marketplace');
+      const filtered=jobs.filter(j=>(j.title+j.company+j.category+j.mode+j.level+j.status).toLowerCase().includes(term));
+      qs('#jobList').innerHTML=filtered.map(jobCard).join('')||'<div class="panel"><strong>Sin resultados</strong><p>No se encontraron vacantes para la búsqueda.</p></div>';
+    });
+    renderJobs();renderPipeline();renderAdmin();renderCategories();
+  </script>
+</body>
+</html>

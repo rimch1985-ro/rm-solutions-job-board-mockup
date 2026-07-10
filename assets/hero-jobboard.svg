@@ -1,0 +1,44 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="760" viewBox="0 0 1200 760" fill="none">
+<rect width="1200" height="760" rx="42" fill="#120A2A"/>
+<rect x="60" y="60" width="1080" height="640" rx="36" fill="#1A0F3D" stroke="#34225F" stroke-width="2"/>
+<circle cx="940" cy="150" r="220" fill="#FF4D8D" fill-opacity=".14"/>
+<circle cx="220" cy="610" r="200" fill="#00E5FF" fill-opacity=".12"/>
+<rect x="105" y="110" width="990" height="94" rx="30" fill="#23134E" stroke="#463176"/>
+<text x="145" y="165" fill="#FFFFFF" font-family="Arial" font-size="34" font-weight="700">Job Board / Marketplace de talento</text>
+<rect x="820" y="132" width="230" height="38" rx="19" fill="url(#g1)" fill-opacity=".22" stroke="#FF8AB3"/>
+<text x="856" y="158" fill="#FFE6F0" font-family="Arial" font-size="18">Roles múltiples</text>
+
+<rect x="105" y="245" width="300" height="180" rx="28" fill="#241551" stroke="#463176"/>
+<text x="137" y="294" fill="#CDBEF6" font-family="Arial" font-size="22">Vacantes activas</text>
+<text x="137" y="358" fill="#FFFFFF" font-family="Arial" font-size="54" font-weight="700">128</text>
+<text x="137" y="394" fill="#78F7FF" font-family="Arial" font-size="22">+24 publicadas esta semana</text>
+
+<rect x="450" y="245" width="300" height="180" rx="28" fill="#241551" stroke="#463176"/>
+<text x="482" y="294" fill="#CDBEF6" font-family="Arial" font-size="22">Candidatos</text>
+<text x="482" y="358" fill="#FFFFFF" font-family="Arial" font-size="54" font-weight="700">2,480</text>
+<text x="482" y="394" fill="#C4B5FD" font-family="Arial" font-size="22">Perfiles registrados</text>
+
+<rect x="795" y="245" width="300" height="180" rx="28" fill="#241551" stroke="#463176"/>
+<text x="827" y="294" fill="#CDBEF6" font-family="Arial" font-size="22">Match promedio</text>
+<circle cx="950" cy="348" r="58" stroke="#34225F" stroke-width="20"/>
+<circle cx="950" cy="348" r="58" stroke="url(#g2)" stroke-width="20" stroke-dasharray="285 110" stroke-linecap="round" transform="rotate(-90 950 348)"/>
+<text x="916" y="358" fill="#FFFFFF" font-family="Arial" font-size="30" font-weight="700">74%</text>
+
+<rect x="105" y="470" width="990" height="150" rx="30" fill="#241551" stroke="#463176"/>
+<text x="140" y="518" fill="#CDBEF6" font-family="Arial" font-size="22">Pipeline de contratación</text>
+<rect x="142" y="552" width="150" height="34" rx="17" fill="#00E5FF" fill-opacity=".18" stroke="#00E5FF"/>
+<text x="174" y="575" fill="#E6FCFF" font-family="Arial" font-size="17">Aplicado</text>
+<rect x="320" y="552" width="150" height="34" rx="17" fill="#A855F7" fill-opacity=".20" stroke="#A855F7"/>
+<text x="358" y="575" fill="#F3E8FF" font-family="Arial" font-size="17">Revisión</text>
+<rect x="498" y="552" width="150" height="34" rx="17" fill="#FF4D8D" fill-opacity=".20" stroke="#FF4D8D"/>
+<text x="532" y="575" fill="#FFE6F0" font-family="Arial" font-size="17">Entrevista</text>
+<rect x="676" y="552" width="150" height="34" rx="17" fill="#F59E0B" fill-opacity=".18" stroke="#F59E0B"/>
+<text x="713" y="575" fill="#FFF7ED" font-family="Arial" font-size="17">Oferta</text>
+<rect x="854" y="552" width="150" height="34" rx="17" fill="#22C55E" fill-opacity=".18" stroke="#22C55E"/>
+<text x="891" y="575" fill="#DCFCE7" font-family="Arial" font-size="17">Contratado</text>
+<path d="M292 569h28M470 569h28M648 569h28M826 569h28" stroke="#7C6FB0" stroke-width="4" stroke-linecap="round"/>
+<defs>
+<linearGradient id="g1" x1="820" y1="132" x2="1050" y2="170" gradientUnits="userSpaceOnUse"><stop stop-color="#00E5FF"/><stop offset=".48" stop-color="#A855F7"/><stop offset="1" stop-color="#FF4D8D"/></linearGradient>
+<linearGradient id="g2" x1="890" y1="290" x2="1010" y2="410" gradientUnits="userSpaceOnUse"><stop stop-color="#00E5FF"/><stop offset=".52" stop-color="#A855F7"/><stop offset="1" stop-color="#FF4D8D"/></linearGradient>
+</defs>
+</svg>
